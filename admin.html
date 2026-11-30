@@ -236,11 +236,6 @@ textarea.inp{min-height:84px;resize:vertical}
 .ph-up small{color:var(--muted);font-size:12px}
 .savebar{position:sticky;bottom:16px;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px;padding:12px 14px 12px 20px;border-radius:18px;background:var(--ink);color:#fff;box-shadow:0 20px 40px -20px rgba(16,42,84,.6)}
 .savebar .btn-line{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3)}
-.themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
-.thc{border:0;background:#fff;border-radius:18px;padding:12px;text-align:left;cursor:pointer;box-shadow:inset 0 0 0 1.5px var(--line)}
-.thc.on{box-shadow:inset 0 0 0 2.5px var(--ink)}
-.thc .sw{display:grid;grid-template-columns:2fr 1fr 1fr;height:56px;border-radius:12px;overflow:hidden;margin-bottom:10px}
-.thc b{display:block}.thc small{color:var(--muted);font-size:12px}
 
 /* modal + toast */
 .modal{position:fixed;inset:0;z-index:100;background:rgba(16,42,84,.45);display:flex;align-items:center;justify-content:center;padding:16px}
@@ -710,34 +705,24 @@ textarea.inp{min-height:84px;resize:vertical}
     { id: 'spaces', e: '🏡', title: 'Our campus', sub: '4 campus cards with photos', groups: range(4, function (i) { return { title: 'Card ' + (i + 1), fields: [T('space' + i + '.photo', 'Photo', 'photo', 1), T('space' + i + '.title', 'Title'), T('space' + i + '.text', 'Description', 'area', 1)] }; }), anchor: 'spaces' },
     { id: 'teachers', e: '👩‍🏫', title: 'Our teachers', sub: '2 teachers + “coming soon” card', groups: range(3, function (i) { return { title: ['Card 1 · Ms Hema Bindu', 'Card 2 · Ms Asha', 'Card 3 · Coming soon'][i], fields: [T('teacher' + i + '.photo', 'Photo', 'photo', 1), T('teacher' + i + '.role', 'Caption'), T('teacher' + i + '.name', 'Small line under caption'), T('teacher' + i + '.promise', 'Quote', 'area', 1), T('teacher' + i + '.by', 'Quote credit')] }; }), anchor: 'teachers' },
     { id: 'moments', e: '📸', title: 'Everyday learning', sub: '8 scrapbook photos', groups: range(8, function (i) { return { title: 'Photo ' + (i + 1), fields: [T('moment' + i + '.photo', 'Photo', 'photo', 1), T('moment' + i + '.caption', 'Caption', 'text', 1)] }; }), anchor: 'spaces' },
-    { id: 'faq', e: '❓', title: 'Your questions', sub: '18 parent questions', groups: range(18, function (i) { return { title: 'Question ' + (i + 1), fields: [T('faq' + i + '.q', 'Question', 'text', 1), T('faq' + i + '.a', 'Answer', 'area', 1)] }; }), anchor: 'faq' },
-    { id: 'theme', e: '🎨', title: 'Colour theme', sub: 'Website colours', groups: [], anchor: 'home' }
+    { id: 'faq', e: '❓', title: 'Your questions', sub: '18 parent questions', groups: range(18, function (i) { return { title: 'Question ' + (i + 1), fields: [T('faq' + i + '.q', 'Question', 'text', 1), T('faq' + i + '.a', 'Answer', 'area', 1)] }; }), anchor: 'faq' }
   ];
-  var THEMES = [['official', 'Littlia Official', ['#FFF3C4', '#102A54', '#0B7F82']], ['main', 'Original', ['#E4F2FC', '#6B3596', '#F7AA0E']], ['ocean', 'Ocean Pop', ['#8DEBF5', '#5B2EFF', '#B5F23D']], ['jade', 'Jade & Tangerine', ['#BFEBDD', '#BF4E17', '#FF8A3D']], ['lilac', 'Lilac & Mint', ['#DCD3FF', '#0A7A6F', '#6EE7C5']],
-    ['warm', 'Classic Warm', ['#FDE4CF', '#C2492E', '#FFB23F']], ['garden', 'Sunny Garden', ['#FBF5E6', '#D9692A', '#E5533D']], ['mango', 'Mango Tango', ['#F6C453', '#8E1F5C', '#E8662E']], ['pop', 'Bold Pop', ['#FFD84D', '#1D4ED8', '#FF4D8D']]];
   var cur = function (k) { return (k in ui.draft) ? ui.draft[k] : S.get(k); };
   function vContent() {
     var sec = SECTIONS.filter(function (s) { return s.id === ui.section; })[0] || SECTIONS[0];
     var list = '<nav class="card ce-list">' + SECTIONS.map(function (s) { return '<button data-sec="' + s.id + '" class="' + (s.id === sec.id ? 'on' : '') + '"><span class="e">' + s.e + '</span><span>' + s.title + '<small>' + s.sub + '</small></span></button>'; }).join('') + '</nav>';
-    var body;
-    if (sec.id === 'theme') {
-      var th = 'official'; try { th = localStorage.getItem('littlia-theme') || 'official'; } catch (e) {}
-      body = '<section class="card"><div class="card-h"><h2>Website colour theme</h2></div><p style="color:var(--muted);margin-top:-6px">Choose the colours parents see on the website. The change is instant.</p><div class="themes">' +
-        THEMES.map(function (t) { return '<button class="thc ' + (th === t[0] ? 'on' : '') + '" data-theme="' + t[0] + '"><div class="sw"><i style="background:' + t[2][0] + '"></i><i style="background:' + t[2][1] + '"></i><i style="background:' + t[2][2] + '"></i></div><b>' + t[1] + '</b><small>' + (th === t[0] ? 'In use on the website' : 'Tap to use') + '</small></button>'; }).join('') + '</div></section>';
-    } else {
-      body = '<section class="card"><div class="card-h"><h2>' + sec.e + ' ' + sec.title + '</h2><a class="btn btn-sm btn-line" href="index.html#' + sec.anchor + '" target="_blank" rel="noopener">' + ic('web') + 'See on website</a></div>' +
-        sec.groups.map(function (g) {
-          return '<div class="ce-group">' + (g.title ? '<h3>' + esc(g.title) + '</h3>' : '') + '<div class="ce-row">' + g.fields.map(function (f) {
-            var val = cur(f.k) || '', ph = D[f.k] || (f.k === 'contact.email' ? 'principal@littliapreschool.com' : f.k.indexOf('contact.') === 0 ? 'Not set yet — shows a placeholder' : '');
-            if (f.type === 'photo') {
-              return '<div class="full"><div class="fld" style="margin:0"><label>' + f.label + '</label><div class="ph-up"><div class="ph-prev" style="' + (val ? 'background-image:url(' + val + ')' : '') + '">' + (val ? '' : 'Drawing<br>(no photo)') + '</div><div class="btns"><label class="btn btn-sm btn-line" style="cursor:pointer">' + ic('plus') + (val ? 'Change photo' : 'Upload photo') + '<input type="file" accept="image/*" data-photo="' + f.k + '" hidden></label>' + (val ? '<button class="btn btn-sm btn-ghost" data-act="rmphoto" data-k="' + f.k + '">Remove photo (show drawing)</button>' : '') + '<small>JPG or PNG. We resize it for you.</small></div></div></div></div>';
-            }
-            var input = f.type === 'area' ? '<textarea class="inp" data-k="' + f.k + '" placeholder="' + esc(ph) + '">' + esc(val) + '</textarea>' : '<input class="inp" data-k="' + f.k + '" value="' + esc(val) + '" placeholder="' + esc(ph) + '">';
-            return '<div class="fld ' + (f.full ? 'full' : '') + '" style="margin:0"><label>' + f.label + '</label>' + input + '</div>';
-          }).join('') + '</div></div>';
-        }).join('') + '</section>' +
-        '<div class="savebar"><span>' + (Object.keys(ui.draft).length ? '● Unsaved changes' : 'Edit any field, then save.') + '</span><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-line" data-act="resetsec">Restore original</button><button class="btn" style="background:#fff" data-act="savecms">' + ic('check') + 'Save & publish</button></div></div>';
-    }
+    var body = '<section class="card"><div class="card-h"><h2>' + sec.e + ' ' + sec.title + '</h2><a class="btn btn-sm btn-line" href="index.html#' + sec.anchor + '" target="_blank" rel="noopener">' + ic('web') + 'See on website</a></div>' +
+      sec.groups.map(function (g) {
+        return '<div class="ce-group">' + (g.title ? '<h3>' + esc(g.title) + '</h3>' : '') + '<div class="ce-row">' + g.fields.map(function (f) {
+          var val = cur(f.k) || '', ph = D[f.k] || (f.k === 'contact.email' ? 'principal@littliapreschool.com' : f.k.indexOf('contact.') === 0 ? 'Not set yet — shows a placeholder' : '');
+          if (f.type === 'photo') {
+            return '<div class="full"><div class="fld" style="margin:0"><label>' + f.label + '</label><div class="ph-up"><div class="ph-prev" style="' + (val ? 'background-image:url(' + val + ')' : '') + '">' + (val ? '' : 'Drawing<br>(no photo)') + '</div><div class="btns"><label class="btn btn-sm btn-line" style="cursor:pointer">' + ic('plus') + (val ? 'Change photo' : 'Upload photo') + '<input type="file" accept="image/*" data-photo="' + f.k + '" hidden></label>' + (val ? '<button class="btn btn-sm btn-ghost" data-act="rmphoto" data-k="' + f.k + '">Remove photo (show drawing)</button>' : '') + '<small>JPG or PNG. We resize it for you.</small></div></div></div></div>';
+          }
+          var input = f.type === 'area' ? '<textarea class="inp" data-k="' + f.k + '" placeholder="' + esc(ph) + '">' + esc(val) + '</textarea>' : '<input class="inp" data-k="' + f.k + '" value="' + esc(val) + '" placeholder="' + esc(ph) + '">';
+          return '<div class="fld ' + (f.full ? 'full' : '') + '" style="margin:0"><label>' + f.label + '</label>' + input + '</div>';
+        }).join('') + '</div></div>';
+      }).join('') + '</section>' +
+      '<div class="savebar"><span>' + (Object.keys(ui.draft).length ? '● Unsaved changes' : 'Edit any field, then save.') + '</span><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-line" data-act="resetsec">Restore original</button><button class="btn" style="background:#fff" data-act="savecms">' + ic('check') + 'Save & publish</button></div></div>';
     return top('Website content', 'Change words and photos on the website. Saved changes show when the website is opened or refreshed.', siteBtn) + '<div class="ce">' + list + '<div>' + body + '</div></div>';
   }
 
@@ -831,12 +816,11 @@ textarea.inp{min-height:84px;resize:vertical}
     var pf = document.getElementById('pf'); if (pf) pf.onchange = function () { ui.prog = pf.value; render(); };
   }
   document.addEventListener('click', function (e) {
-    var t = e.target.closest('[data-act],[data-go],[data-tab],[data-sec],[data-theme]'); if (!t) return;
+    var t = e.target.closest('[data-act],[data-go],[data-tab],[data-sec]'); if (!t) return;
     if (t.hasAttribute('data-act')) { e.preventDefault(); act(t.getAttribute('data-act'), t); }
     else if (t.hasAttribute('data-go')) { if (e.target.closest('a,button') && e.target.closest('a,button') !== t) return; location.hash = '#/visit/' + t.getAttribute('data-go'); }
     else if (t.hasAttribute('data-tab')) { location.hash = '#/visits/' + t.getAttribute('data-tab'); }
     else if (t.hasAttribute('data-sec')) { if (Object.keys(ui.draft).length && !confirmBox('You have unsaved changes. Leave without saving?')) return; ui.draft = {}; ui.section = t.getAttribute('data-sec'); render(); }
-    else if (t.hasAttribute('data-theme')) { try { localStorage.setItem('littlia-theme', t.getAttribute('data-theme')); } catch (er) {} toast('Website colours updated'); render(); }
   });
   document.addEventListener('input', function (e) { var k = e.target.getAttribute && e.target.getAttribute('data-k'); if (k) { ui.draft[k] = e.target.value; var bar = document.querySelector('.savebar span'); if (bar) bar.textContent = '● Unsaved changes'; } });
   document.addEventListener('change', function (e) { if (e.target.getAttribute && e.target.getAttribute('data-photo')) photoUpload(e.target); });

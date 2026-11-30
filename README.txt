@@ -7,6 +7,9 @@ Files in this folder
 - admin.html                 Staff admin (DEMO: data is saved only in the browser).
 - littlia-cms.js             Shared script: enquiry email + admin demo data.
 
+Colours
+- The website uses one colour theme: Jade & Tangerine.
+
 Enquiry email
 - Every enquiry form sends an email using formsubmit.co (free).
 - To change the email address: open littlia-cms.js, find
@@ -16,7 +19,7 @@ Enquiry email
 - Sending only works when the site is online (for example Netlify), not from a file on your computer.
 
 Demo tools (remove before the real launch)
-- Press T: colour theme switcher.  Press M: phone / tablet preview.
+- Press M: phone / tablet preview.
 
 Still needed from the school
 - More teacher photos, campus photos.
