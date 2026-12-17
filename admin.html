@@ -285,7 +285,7 @@ textarea.inp{min-height:84px;resize:vertical}
   /* ===== ENQUIRY EMAIL =====
      Every enquiry form on the website is sent to this email address (free service: formsubmit.co).
      To change it, replace only the address between the quotes. */
-  var ENQUIRY_EMAIL = 'plvdsaiteja17@gmail.com';
+  var ENQUIRY_EMAIL = 'hr@littlia.in';
   var SEND_ENQUIRIES = true;   // false = demo only (saved in this browser, not emailed)
 
   var PROGRAMS = ['Playgroup – Lively Stars', 'Nursery – Little Stars', 'LKG – Learning Stars', 'UKG – Leading Stars'];
@@ -714,7 +714,7 @@ textarea.inp{min-height:84px;resize:vertical}
     var body = '<section class="card"><div class="card-h"><h2>' + sec.e + ' ' + sec.title + '</h2><a class="btn btn-sm btn-line" href="index.html#' + sec.anchor + '" target="_blank" rel="noopener">' + ic('web') + 'See on website</a></div>' +
       sec.groups.map(function (g) {
         return '<div class="ce-group">' + (g.title ? '<h3>' + esc(g.title) + '</h3>' : '') + '<div class="ce-row">' + g.fields.map(function (f) {
-          var val = cur(f.k) || '', ph = D[f.k] || (f.k === 'contact.email' ? 'principal@littliapreschool.com' : f.k.indexOf('contact.') === 0 ? 'Not set yet — shows a placeholder' : '');
+          var val = cur(f.k) || '', ph = D[f.k] || (f.k === 'contact.email' ? 'principal@littlia.in' : f.k.indexOf('contact.') === 0 ? 'Not set yet — shows a placeholder' : '');
           if (f.type === 'photo') {
             return '<div class="full"><div class="fld" style="margin:0"><label>' + f.label + '</label><div class="ph-up"><div class="ph-prev" style="' + (val ? 'background-image:url(' + val + ')' : '') + '">' + (val ? '' : 'Drawing<br>(no photo)') + '</div><div class="btns"><label class="btn btn-sm btn-line" style="cursor:pointer">' + ic('plus') + (val ? 'Change photo' : 'Upload photo') + '<input type="file" accept="image/*" data-photo="' + f.k + '" hidden></label>' + (val ? '<button class="btn btn-sm btn-ghost" data-act="rmphoto" data-k="' + f.k + '">Remove photo (show drawing)</button>' : '') + '<small>JPG or PNG. We resize it for you.</small></div></div></div></div>';
           }

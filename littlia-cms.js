@@ -7,7 +7,7 @@
   /* ===== ENQUIRY EMAIL =====
      Every enquiry form on the website is sent to this email address (free service: formsubmit.co).
      To change it, replace only the address between the quotes. */
-  var ENQUIRY_EMAIL = 'hr@littliapreschool.com';
+  var ENQUIRY_EMAIL = 'hr@littlia.in';
   var SEND_ENQUIRIES = true;   // false = demo only (saved in this browser, not emailed)
 
   var PROGRAMS = ['Playgroup – Lively Stars', 'Nursery – Little Stars', 'LKG – Learning Stars', 'UKG – Leading Stars'];
