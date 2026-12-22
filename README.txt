@@ -7,6 +7,20 @@ Files in this folder
 - admin.html                 Staff admin (DEMO: data is saved only in the browser).
 - littlia-cms.js             Shared script: enquiry email + admin demo data.
 
+- robots.txt / sitemap.xml   Search engine files. When you add a new page, add its
+                             address to sitemap.xml and update <lastmod>.
+- googled8541293fd9acd59.html  Google Search Console verification. Do not delete.
+- favicon.ico, images/brand/ Tab icons and logo used by Google and social apps.
+- images/og/                 Share images (1200x630) shown when a page link is
+                             shared on WhatsApp, Facebook, etc.
+
+SEO
+- Each page's <head> has its title, description, canonical address, Open Graph
+  and Twitter tags. Change them there if the page content changes.
+- index.html also has school details for Google (JSON-LD "Preschool"): phone
+  numbers, address, timings, map location and Instagram. Keep it up to date.
+- admin.html is marked noindex so it never appears in search results.
+
 Colours
 - The website uses one colour theme: Jade & Tangerine.
 
