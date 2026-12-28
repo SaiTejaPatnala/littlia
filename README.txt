@@ -11,6 +11,8 @@ Files in this folder
                              address to sitemap.xml and update <lastmod>.
 - googled8541293fd9acd59.html  Google Search Console verification. Do not delete.
 - favicon.ico, images/brand/ Tab icons and logo used by Google and social apps.
+- images/site/               Logos, sun artwork, building and teacher photos used by
+                             the pages (no longer embedded inside the HTML).
 - images/og/                 Share images (1200x630) shown when a page link is
                              shared on WhatsApp, Facebook, etc.
 
@@ -19,6 +21,10 @@ SEO
   and Twitter tags. Change them there if the page content changes.
 - index.html also has school details for Google (JSON-LD "Preschool"): phone
   numbers, address, timings, map location and Instagram. Keep it up to date.
+- Location wording used for search: "Bommuru, Rajahmundry". Keep titles,
+  descriptions, the visible address and the JSON-LD address the same.
+- index.html JSON-LD also lists the four classes and all FAQ answers. If you
+  change a FAQ answer on the page, update it in the JSON-LD too.
 - admin.html is marked noindex so it never appears in search results.
 
 Colours

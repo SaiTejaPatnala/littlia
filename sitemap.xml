@@ -1,21 +1,59 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.littlia.in/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image><image:loc>https://www.littlia.in/images/site/littlia-logo.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.littlia.in/images/site/littlia-preschool-building.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.littlia.in/images/day/circle-time-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.littlia.in/images/day/phonics-reading-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.littlia.in/images/day/numeracy-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.littlia.in/images/day/rhymes-actions-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.littlia.in/images/day/free-play-drawing-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.littlia.in/images/day/hands-on-painting-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.littlia.in/images/campus/classroom-colouring-1400.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.littlia.in/images/campus/play-area-1400.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.littlia.in/images/campus/fine-motor-1400.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.littlia.in/images/campus/happy-safe-1400.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.littlia.in/images/gallery/pencil-window-1800.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.littlia.in/images/gallery/jungle-wall-1800.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.littlia.in/images/gallery/rainbow-classroom-1800.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.littlia.in/images/gallery/reception-tree-1800.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.littlia.in/images/gallery/learning-wall-1800.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.littlia.in/images/gallery/activity-corner-1800.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.littlia.in/images/gallery/nursery-door-1800.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.littlia.in/images/gallery/flower-wall-1800.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.littlia.in/images/gallery/bright-classroom-1800.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.littlia.in/images/gallery/panda-corner-1800.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.littlia.in/images/gallery/ocean-wall-1800.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.littlia.in/images/gallery/lkg-door-1800.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.littlia.in/images/gallery/childrens-day-1800.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.littlia.in/images/gallery/dance-time-1800.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.littlia.in/images/gallery/action-songs-1800.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.littlia.in/images/gallery/snack-time-1800.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.littlia.in/images/gallery/peg-board-1800.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.littlia.in/images/gallery/colouring-time-1800.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.littlia.in/images/gallery/guided-colouring-1800.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.littlia.in/images/gallery/story-colouring-1800.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.littlia.in/teachers.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://www.littlia.in/images/site/principal-chandana-somalanka.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.littlia.in/images/site/teacher-hema-bindu.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.littlia.in/images/site/teacher-asha.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.littlia.in/images/site/littlia-logo.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.littlia.in/learning-framework.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://www.littlia.in/images/site/littlia-logo.webp</image:loc></image:image>
   </url>
 </urlset>
